@@ -1,0 +1,937 @@
+{
+  "name": "bucky",
+  "description": "GrokBot for Pebble. Talk to your Grok Bots from a Pebble 2 Duo. Based on Bucky by Blacklava2002.",
+  "author": "Alex Spezowka",
+  "license": "MIT",
+  "version": "0.1.0",
+  "homepage": "https://github.com/chilledtonic/grokbot-pebble",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chilledtonic/grokbot-pebble.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chilledtonic/grokbot-pebble/issues"
+  },
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "pebble": {
+    "displayName": "GrokBot",
+    "uuid": "375d3288-1b1b-454d-a25c-869139e2511c",
+    "sdkVersion": "3",
+    "projectType": "native",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "flint"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable"
+    ],
+    "configPage": "config.html",
+    "messageKeys": [
+      "READY",
+      "TRANSCRIPT",
+      "REQ_ID",
+      "RESULT_OK",
+      "RESULT_TEXT",
+      "RESULT_DETAIL",
+      "CLOCK_KIND",
+      "CLOCK_TIME",
+      "CLOCK_LABEL",
+      "AGENT_NAME",
+      "CONFIRM",
+      "QUICK_TALK",
+      "PINS",
+      "REPLY",
+      "CONFIRM_SEND",
+      "VIBE_ALARM",
+      "VIBE_TIMER",
+      "QUIET_LISTEN",
+      "LISTEN",
+      "LISTEN_READY",
+      "BG_COLOR",
+      "CLOCK_COLOR",
+      "AUTO_SEND",
+      "COIN",
+      "BOTS",
+      "BOT_ID",
+      "BOT_INDEX",
+      "BOT_ERR",
+      "HISTORY",
+      "HISTORY_REQ",
+      "BOT_FORCE",
+      "REPLY_IDX",
+      "REPLY_N",
+      "REPLY_MORE",
+      "SEEN",
+      "CHECK",
+      "NOTIFY"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_REPEAT",
+          "file": "images/icon_repeat.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_SNOOZE",
+          "file": "images/icon_snooze.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_SILENCE",
+          "file": "images/icon_silence.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_DISMISS",
+          "file": "images/icon_dismiss.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_TALK",
+          "file": "images/action_talk.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_MENU",
+          "file": "images/action_menu.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_ALARM",
+          "file": "images/action_alarm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_REMINDER",
+          "file": "images/action_reminder.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_SEND",
+          "file": "images/action_send.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "MENU_ALARMS",
+          "file": "images/menu_alarms.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "MENU_TIMERS",
+          "file": "images/menu_timers.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "MENU_REMINDERS",
+          "file": "images/menu_reminders.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "COIN_HEADS",
+          "file": "images/coin_heads.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "COIN_HEADS_BIG",
+          "file": "images/coin_heads_big.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "COIN_TAILS",
+          "file": "images/coin_tails.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "COIN_TAILS_BIG",
+          "file": "images/coin_tails_big.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BOOK_SM",
+          "file": "images/shapes/shape_book_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BOOK_LG",
+          "file": "images/shapes/shape_book_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BOOK_INV",
+          "file": "images/shapes/shape_book_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BRAIN_SM",
+          "file": "images/shapes/shape_brain_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BRAIN_LG",
+          "file": "images/shapes/shape_brain_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BRAIN_INV",
+          "file": "images/shapes/shape_brain_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BULL_SM",
+          "file": "images/shapes/shape_bull_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BULL_LG",
+          "file": "images/shapes/shape_bull_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BULL_INV",
+          "file": "images/shapes/shape_bull_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BUNNY_SM",
+          "file": "images/shapes/shape_bunny_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BUNNY_LG",
+          "file": "images/shapes/shape_bunny_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BUNNY_INV",
+          "file": "images/shapes/shape_bunny_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAMERA_SM",
+          "file": "images/shapes/shape_camera_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAMERA_LG",
+          "file": "images/shapes/shape_camera_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAMERA_INV",
+          "file": "images/shapes/shape_camera_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAT_SM",
+          "file": "images/shapes/shape_cat_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAT_LG",
+          "file": "images/shapes/shape_cat_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAT_INV",
+          "file": "images/shapes/shape_cat_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CLOUD_SM",
+          "file": "images/shapes/shape_cloud_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CLOUD_LG",
+          "file": "images/shapes/shape_cloud_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CLOUD_INV",
+          "file": "images/shapes/shape_cloud_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_EGG_SM",
+          "file": "images/shapes/shape_egg_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_EGG_LG",
+          "file": "images/shapes/shape_egg_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_EGG_INV",
+          "file": "images/shapes/shape_egg_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_GHOST_SM",
+          "file": "images/shapes/shape_ghost_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_GHOST_LG",
+          "file": "images/shapes/shape_ghost_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_GHOST_INV",
+          "file": "images/shapes/shape_ghost_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_MAGNIFIER_SM",
+          "file": "images/shapes/shape_magnifier_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_MAGNIFIER_LG",
+          "file": "images/shapes/shape_magnifier_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_MAGNIFIER_INV",
+          "file": "images/shapes/shape_magnifier_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PAINT_BRUSH_SM",
+          "file": "images/shapes/shape_paint_brush_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PAINT_BRUSH_LG",
+          "file": "images/shapes/shape_paint_brush_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PAINT_BRUSH_INV",
+          "file": "images/shapes/shape_paint_brush_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PALETTE_SM",
+          "file": "images/shapes/shape_palette_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PALETTE_LG",
+          "file": "images/shapes/shape_palette_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PALETTE_INV",
+          "file": "images/shapes/shape_palette_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_ROCKET_SM",
+          "file": "images/shapes/shape_rocket_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_ROCKET_LG",
+          "file": "images/shapes/shape_rocket_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_ROCKET_INV",
+          "file": "images/shapes/shape_rocket_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SHIELD_SM",
+          "file": "images/shapes/shape_shield_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SHIELD_LG",
+          "file": "images/shapes/shape_shield_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SHIELD_INV",
+          "file": "images/shapes/shape_shield_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_STAR_SM",
+          "file": "images/shapes/shape_star_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_STAR_LG",
+          "file": "images/shapes/shape_star_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_STAR_INV",
+          "file": "images/shapes/shape_star_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WITCH_HAT_SM",
+          "file": "images/shapes/shape_witch_hat_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WITCH_HAT_LG",
+          "file": "images/shapes/shape_witch_hat_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WITCH_HAT_INV",
+          "file": "images/shapes/shape_witch_hat_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CONTROLLER_SM",
+          "file": "images/shapes/shape_controller_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CONTROLLER_LG",
+          "file": "images/shapes/shape_controller_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CONTROLLER_INV",
+          "file": "images/shapes/shape_controller_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BARBELL_SM",
+          "file": "images/shapes/shape_barbell_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BARBELL_LG",
+          "file": "images/shapes/shape_barbell_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BARBELL_INV",
+          "file": "images/shapes/shape_barbell_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_MUG_SM",
+          "file": "images/shapes/shape_mug_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_MUG_LG",
+          "file": "images/shapes/shape_mug_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_MUG_INV",
+          "file": "images/shapes/shape_mug_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_LIGHTBULB_SM",
+          "file": "images/shapes/shape_lightbulb_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_LIGHTBULB_LG",
+          "file": "images/shapes/shape_lightbulb_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_LIGHTBULB_INV",
+          "file": "images/shapes/shape_lightbulb_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CHAT_SM",
+          "file": "images/shapes/shape_chat_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CHAT_LG",
+          "file": "images/shapes/shape_chat_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CHAT_INV",
+          "file": "images/shapes/shape_chat_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SPROUT_SM",
+          "file": "images/shapes/shape_sprout_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SPROUT_LG",
+          "file": "images/shapes/shape_sprout_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SPROUT_INV",
+          "file": "images/shapes/shape_sprout_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WATERING_CAN_SM",
+          "file": "images/shapes/shape_watering_can_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WATERING_CAN_LG",
+          "file": "images/shapes/shape_watering_can_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WATERING_CAN_INV",
+          "file": "images/shapes/shape_watering_can_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BLOB_SM",
+          "file": "images/shapes/shape_blob_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BLOB_LG",
+          "file": "images/shapes/shape_blob_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BLOB_INV",
+          "file": "images/shapes/shape_blob_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PEBBLE_SM",
+          "file": "images/shapes/shape_pebble_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PEBBLE_LG",
+          "file": "images/shapes/shape_pebble_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PEBBLE_INV",
+          "file": "images/shapes/shape_pebble_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BEAN_SM",
+          "file": "images/shapes/shape_bean_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BEAN_LG",
+          "file": "images/shapes/shape_bean_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_BEAN_INV",
+          "file": "images/shapes/shape_bean_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SQUIRCLE_SM",
+          "file": "images/shapes/shape_squircle_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SQUIRCLE_LG",
+          "file": "images/shapes/shape_squircle_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SQUIRCLE_INV",
+          "file": "images/shapes/shape_squircle_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TABLET_SM",
+          "file": "images/shapes/shape_tablet_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TABLET_LG",
+          "file": "images/shapes/shape_tablet_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TABLET_INV",
+          "file": "images/shapes/shape_tablet_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAPSULE_SM",
+          "file": "images/shapes/shape_capsule_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAPSULE_LG",
+          "file": "images/shapes/shape_capsule_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CAPSULE_INV",
+          "file": "images/shapes/shape_capsule_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CYLINDER_SM",
+          "file": "images/shapes/shape_cylinder_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CYLINDER_LG",
+          "file": "images/shapes/shape_cylinder_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CYLINDER_INV",
+          "file": "images/shapes/shape_cylinder_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HEX_SM",
+          "file": "images/shapes/shape_hex_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HEX_LG",
+          "file": "images/shapes/shape_hex_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HEX_INV",
+          "file": "images/shapes/shape_hex_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_GEM_SM",
+          "file": "images/shapes/shape_gem_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_GEM_LG",
+          "file": "images/shapes/shape_gem_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_GEM_INV",
+          "file": "images/shapes/shape_gem_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CRYSTAL_SM",
+          "file": "images/shapes/shape_crystal_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CRYSTAL_LG",
+          "file": "images/shapes/shape_crystal_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CRYSTAL_INV",
+          "file": "images/shapes/shape_crystal_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WEDGE_SM",
+          "file": "images/shapes/shape_wedge_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WEDGE_LG",
+          "file": "images/shapes/shape_wedge_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_WEDGE_INV",
+          "file": "images/shapes/shape_wedge_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_DOME_SM",
+          "file": "images/shapes/shape_dome_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_DOME_LG",
+          "file": "images/shapes/shape_dome_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_DOME_INV",
+          "file": "images/shapes/shape_dome_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_ARCH_SM",
+          "file": "images/shapes/shape_arch_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_ARCH_LG",
+          "file": "images/shapes/shape_arch_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_ARCH_INV",
+          "file": "images/shapes/shape_arch_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TEARDROP_SM",
+          "file": "images/shapes/shape_teardrop_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TEARDROP_LG",
+          "file": "images/shapes/shape_teardrop_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TEARDROP_INV",
+          "file": "images/shapes/shape_teardrop_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_LEAF_SM",
+          "file": "images/shapes/shape_leaf_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_LEAF_LG",
+          "file": "images/shapes/shape_leaf_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_LEAF_INV",
+          "file": "images/shapes/shape_leaf_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SQUARE_SM",
+          "file": "images/shapes/shape_square_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SQUARE_LG",
+          "file": "images/shapes/shape_square_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SQUARE_INV",
+          "file": "images/shapes/shape_square_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SPARKLE_SM",
+          "file": "images/shapes/shape_sparkle_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SPARKLE_LG",
+          "file": "images/shapes/shape_sparkle_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_SPARKLE_INV",
+          "file": "images/shapes/shape_sparkle_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CLOVER_SM",
+          "file": "images/shapes/shape_clover_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CLOVER_LG",
+          "file": "images/shapes/shape_clover_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_CLOVER_INV",
+          "file": "images/shapes/shape_clover_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_FLOWER_SM",
+          "file": "images/shapes/shape_flower_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_FLOWER_LG",
+          "file": "images/shapes/shape_flower_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_FLOWER_INV",
+          "file": "images/shapes/shape_flower_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HEART_SM",
+          "file": "images/shapes/shape_heart_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HEART_LG",
+          "file": "images/shapes/shape_heart_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HEART_INV",
+          "file": "images/shapes/shape_heart_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HOUSE_SM",
+          "file": "images/shapes/shape_house_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HOUSE_LG",
+          "file": "images/shapes/shape_house_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_HOUSE_INV",
+          "file": "images/shapes/shape_house_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TURKEY_SM",
+          "file": "images/shapes/shape_turkey_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TURKEY_LG",
+          "file": "images/shapes/shape_turkey_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_TURKEY_INV",
+          "file": "images/shapes/shape_turkey_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PUMPKIN_SM",
+          "file": "images/shapes/shape_pumpkin_sm.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PUMPKIN_LG",
+          "file": "images/shapes/shape_pumpkin_lg.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SHAPE_PUMPKIN_INV",
+          "file": "images/shapes/shape_pumpkin_inv.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_UP",
+          "file": "images/action_up.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ACTION_DOWN",
+          "file": "images/action_down.png"
+        }
+      ]
+    },
+    "usesPermissions": [
+      {
+        "name": "InvokeAction",
+        "plugin": "80ee6780-856f-411f-954b-4553ba7f2af8",
+        "reason": "To send what you say to Grok Bot and read its replies",
+        "required": false
+      },
+      {
+        "name": "Timeline",
+        "reason": "To show your timers and alarms in the timeline"
+      },
+      {
+        "name": "SendMessagesBeeper",
+        "reason": "To send texts you say through Beeper (Index), after you check them on the watch"
+      },
+      {
+        "name": "ReadWatchSettings",
+        "reason": "To see whether Quiet Time is on before turning it on while you talk"
+      },
+      {
+        "name": "WriteWatchSettings",
+        "reason": "To turn Quiet Time on while GrokBot listens, if you choose that in settings, and put it back after"
+      },
+      {
+        "name": "SetIndexAlarms",
+        "reason": "To set alarms and timers on your phone, if you choose that in settings"
+      },
+      {
+        "name": "WriteIndexNotes",
+        "reason": "To save notes you say"
+      },
+      {
+        "name": "WriteIndexReminders",
+        "reason": "To set reminders and add to your lists"
+      },
+      {
+        "name": "FindMyPhone",
+        "reason": "To ring your phone when you say \"find my phone\""
+      },
+      {
+        "name": "Location",
+        "reason": "To get the weather where you are when you ask"
+      },
+      {
+        "name": "ControlMusic",
+        "reason": "To play, pause and skip songs when you ask"
+      },
+      {
+        "name": "ReadMusic",
+        "reason": "To tell you what's playing when you ask"
+      },
+      {
+        "name": "ReadApps",
+        "reason": "To find a watch app by name when you say \"launch\" or \"open\""
+      },
+      {
+        "name": "LaunchApps",
+        "reason": "To open that app for you"
+      }
+    ]
+  }
+}
