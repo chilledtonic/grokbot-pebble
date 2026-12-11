@@ -1,0 +1,93 @@
+// Shared declarations between the watch modules.
+#pragma once
+#include <pebble.h>
+#include "clock.h"
+#include "brand.h"
+
+#define AGENT_NAME_LEN 24
+
+// Settings the phone pushes; kept on the watch so a cold launch shows them.
+const char *settings_agent_name(void);
+bool settings_confirm(void);
+bool settings_quick_talk(void);
+// Turn Quiet Time on while listening (the phone does the switching).
+bool settings_quiet_listen(void);
+// Seconds the check screens (transcript, message) wait before sending by themselves; 0 is never.
+int settings_auto_send(void);
+// How alarms and timers buzz: the same numbers the phone's settings use.
+typedef enum { VibeStrong = 0, VibeGentle = 1, VibeNudge = 2, VibeOff = 3 } Vibe;
+Vibe settings_vibe(ClockKind kind);
+
+// Colours from settings (theme.c): the background, text that stays readable on it, the
+// clock and the reply headline. Each falls back to the app's own look.
+void theme_init(void);
+// Values are GColor8 argb bytes, 0 for the app's own. True when something changed.
+bool theme_set(int32_t bg, int32_t clock);
+GColor theme_bg(void);
+GColor theme_text(void);
+GColor theme_clock(void);
+GColor theme_accent(void);
+
+// Phone link (main.c).
+bool comm_send_transcript(const char *text, int32_t request_id, bool done_listening);
+bool comm_confirm_send(int32_t request_id);
+// Asks the phone to turn Quiet Time on (true) or put it back (false).
+bool comm_listen(bool listening);
+
+// Home screen (home.c).
+void home_window_push(bool start_talking);
+// ok: 0 failed, 1 done, 2 still working, 3 asks first (a message shown with "Select sends"),
+// 4 "Did you mean..." (reply holds the choices, see suggest.c).
+void home_handle_result(int32_t request_id, int ok, const char *text, const char *detail,
+                        const char *reply);
+void home_handle_clock(int32_t request_id, int kind, int32_t value, const char *label);
+// A coin flip: side 1 heads, 2 tails. The coin takes the sprite's place, with the word big over it.
+void home_handle_coin(int32_t request_id, int side, const char *text);
+void home_refresh_settings(void);
+// Select on the "Send?" screen.
+void home_confirm_send(int32_t request_id);
+// Sends words as if they'd been said, or listens again ("Did you mean..." screen).
+void home_send_text(const char *text);
+// Back on the transcript check screen: nothing is sent.
+void home_transcript_dropped(void);
+void home_talk(void);
+// The phone has turned Quiet Time on: start listening.
+void home_quiet_ready(void);
+// The current bot's name and icon, when the conversation screen is idle.
+void home_show_bot(void);
+// A reply that arrived from a wakeup, when the app was not already waiting.
+void home_show_reply(const char *headline, const char *body);
+
+// The Down menu: Alarms, Timers and Reminders (menu.c).
+void menu_window_push(void);
+// One list: timers, alarms or reminders (lists.c).
+void clock_list_push(ClockKind kind);
+
+// Reply screen: a headline and an answer to read (reply.c).
+void reply_window_push(const char *headline, const char *body);
+// The same screen asking first: Select calls home_confirm_send(request_id), Back cancels.
+void reply_window_push_confirm(const char *headline, const char *body, int32_t request_id);
+// The same again for what you just said: Select calls home_send_text, Back home_transcript_dropped.
+// Both check screens send by themselves after settings_auto_send() seconds unless a button is pressed.
+void reply_window_push_transcript(const char *text);
+
+// "Did you mean..." (suggest.c): Up the alarm, Down the reminder, Select listens again.
+void suggest_window_push(const char *headline, const char *label, const char *choices);
+
+// Ringing screen (ring.c).
+// text: the item's whole label (a reminder's words).
+void ring_window_push(const ClockItem *item, const char *text);
+
+// The conversation silhouette (sprite.c). Art is resources/images/shapes/.
+typedef enum {
+  SpriteIdle = 0,
+  SpriteTalk,
+  SpriteWave,
+  SpriteListen,
+  SpriteFrameCount,
+} SpriteFrame;
+GBitmap *sprite_frame(SpriteFrame frame);
+void sprite_release(void);
+
+#include "bots.h"
+
